@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SendME</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>SendME</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="#" id="logoutBtn" class="btn-login">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="userName">User</span>!</h2>
+                <button class="btn btn-primary" id="newDeliveryBtn">+ New Delivery Request</button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Active Deliveries</h3>
+                    <p class="stat-number">3</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p class="stat-number">15</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Spent</h3>
+                    <p class="stat-number">R 1,250</p>
+                </div>
+            </div>
+
+            <!-- New Delivery Form (Hidden by default) -->
+            <div id="deliveryFormSection" class="delivery-form-section" style="display: none;">
+                <h3>Request New Delivery</h3>
+                <form id="deliveryForm" class="delivery-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickupAddress">Pickup Address</label>
+                            <input type="text" id="pickupAddress" required placeholder="Enter pickup location">
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryAddress">Delivery Address</label>
+                            <input type="text" id="deliveryAddress" required placeholder="Enter delivery location">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parcelSize">Parcel Size</label>
+                            <select id="parcelSize" required>
+                                <option value="">Select size</option>
+                                <option value="small">Small (up to 5kg)</option>
+                                <option value="medium">Medium (5-15kg)</option>
+                                <option value="large">Large (15-30kg)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryTime">Preferred Delivery Time</label>
+                            <select id="deliveryTime" required>
+                                <option value="">Select time</option>
+                                <option value="standard">Standard (2-3 days)</option>
+                                <option value="express">Express (Same day)</option>
+                                <option value="urgent">Urgent (Within 2 hours)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parcelDescription">Parcel Description</label>
+                        <textarea id="parcelDescription" rows="3" placeholder="Describe your parcel..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipientPhone">Recipient Phone Number</label>
+                        <input type="tel" id="recipientPhone" required placeholder="+27 123 456 7890">
+                    </div>
+
+                    <div class="price-estimate">
+                        <h4>Estimated Price: <span id="priceEstimate">R 0.00</span></h4>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                        <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Active Deliveries -->
+            <div class="deliveries-section">
+                <h3>Active Deliveries</h3>
+                <div class="deliveries-list">
+                    <div class="delivery-card">
+                        <div class="delivery-header">
+                            <span class="delivery-id">#DEL001</span>
+                            <span class="delivery-status status-in-transit">In Transit</span>
+                        </div>
+                        <div class="delivery-details">
+                            <p><strong>From:</strong> 123 Main St, Polokwane</p>
+                            <p><strong>To:</strong> 456 Oak Ave, Polokwane</p>
+                            <p><strong>Size:</strong> Medium | <strong>Type:</strong> Express</p>
+                        </div>
+                        <div class="delivery-footer">
+                            <button class="btn btn-small">Track</button>
+                            <span class="delivery-price">R 85.00</span>
+                        </div>
+                    </div>
+
+                    <div class="delivery-card">
+                        <div class="delivery-header">
+                            <span class="delivery-id">#DEL002</span>
+                            <span class="delivery-status status-pending">Pending Pickup</span>
+                        </div>
+                        <div class="delivery-details">
+                            <p><strong>From:</strong> 789 Elm St, Polokwane</p>
+                            <p><strong>To:</strong> 321 Pine Rd, Polokwane</p>
+                            <p><strong>Size:</strong> Small | <strong>Type:</strong> Standard</p>
+                        </div>
+                        <div class="delivery-footer">
+                            <button class="btn btn-small">Track</button>
+                            <span class="delivery-price">R 45.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery History -->
+            <div class="deliveries-section">
+                <h3>Recent Delivery History</h3>
+                <div class="deliveries-list">
+                    <div class="delivery-card">
+                        <div class="delivery-header">
+                            <span class="delivery-id">#DEL000</span>
+                            <span class="delivery-status status-completed">Completed</span>
+                        </div>
+                        <div class="delivery-details">
+                            <p><strong>From:</strong> 555 Market St, Polokwane</p>
+                            <p><strong>To:</strong> 777 River Rd, Polokwane</p>
+                            <p><strong>Completed:</strong> Nov 20, 2024</p>
+                        </div>
+                        <div class="delivery-footer">
+                            <button class="btn btn-small btn-secondary">View Details</button>
+                            <span class="delivery-price">R 65.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SendME. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
